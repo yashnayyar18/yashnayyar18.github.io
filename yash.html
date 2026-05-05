@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For KUKU ❤️</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: 'Segoe UI', sans-serif;
+  overflow: hidden;
+  background: black;
+  color: white;
+}
+
+/* ⭐ STAR BACKGROUND */
+.stars {
+  position: fixed;
+  width: 100%;
+  height: 100%;
+  background: url('https://www.transparenttextures.com/patterns/stardust.png');
+  animation: moveStars 60s linear infinite;
+  opacity: 0.6;
+}
+
+@keyframes moveStars {
+  from {background-position: 0 0;}
+  to {background-position: 1000px 1000px;}
+}
+
+/* 🌠 SHOOTING STARS */
+.shooting-star {
+  position: absolute;
+  width: 160px;
+  height: 2px;
+  background: linear-gradient(-45deg, white, transparent);
+  animation: shoot 5s linear infinite;
+  opacity: 0;
+}
+
+@keyframes shoot {
+  0% { transform: translate(-200px,-200px) rotate(45deg); opacity:0; }
+  10% { opacity:1; }
+  100% { transform: translate(1200px,1200px) rotate(45deg); opacity:0; }
+}
+
+/* 📄 PAGES */
+.page {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  display: none;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 40px;
+  box-sizing: border-box;
+}
+
+.active { display: flex; }
+
+/* ✨ TEXT GLOW */
+h1,h2,p {
+  text-shadow: 0 0 10px rgba(255,182,255,0.8),
+               0 0 20px rgba(255,105,180,0.6);
+}
+
+/* 🔘 BUTTONS */
+button {
+  padding: 12px 22px;
+  border-radius: 25px;
+  border: none;
+  margin: 10px;
+  cursor: pointer;
+  font-size: 16px;
+}
+
+.nextBtn {
+  position: absolute;
+  bottom: 20px;
+  right: 20px;
+}
+
+#noBtn {
+  position: absolute;
+}
+
+/* 🎊 CONFETTI */
+.confetti {
+  position: fixed;
+  width: 8px;
+  height: 8px;
+  top: 0;
+  left: 0;
+  z-index: 9999;
+  animation: fall 3s linear forwards;
+}
+
+@keyframes fall {
+  to {
+    transform: translateY(100vh) rotate(720deg);
+    opacity: 0;
+  }
+}
+
+/* 🎆 FIREWORKS */
+.firework {
+  position: fixed;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  z-index: 9999;
+  animation: explode 1s ease-out forwards;
+}
+
+@keyframes explode {
+  0% { transform: scale(1); opacity: 1; }
+  100% { transform: scale(25); opacity: 0; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="stars"></div>
+
+<div class="shooting-star" style="top:10%;left:20%"></div>
+<div class="shooting-star" style="top:40%;left:60%;animation-delay:2s"></div>
+<div class="shooting-star" style="top:70%;left:30%;animation-delay:3s"></div>
+
+<!-- PAGE 1 -->
+<div class="page active">
+  <div>
+    <h1>Happy Birthday, KUKU ❤️</h1>
+    <p>
+     KUKU, today is your birthday, and I don't see it as just another date on the calendar. I see it as the day someone incredibly special came into this world. You are someone who carries a quiet strength
+in her heart, even on days when everything feels heavy. I may not always have the perfect words, but I want you to know that your presence in this world matters more than you probably realize, and I
+am genuinely grateful that I got the chance to know you --Yash
+    </p>
+    <button class="nextBtn" onclick="nextPage()">Next →</button>
+  </div>
+</div>
+
+<!-- PAGE 2 -->
+<div class="page">
+  <div>
+    <p>
+      I know there are memories in your heart that you dont talk about often and I will never force you to
+Some pains dont fade with time they stay they shape you they become a part of you but even in those quiet moments when everything feels too heavy and your heart feels tired I want you to remember this you dont have to carry it alone anymore If it ever feels like its breaking you I will be there
+To listen to you to stay with you to stand beside you without asking for anything
+    </p>
+    <button class="nextBtn" onclick="nextPage()">Next →</button>
+  </div>
+</div>
+
+<!-- PAGE 3 -->
+<div class="page">
+  <div>
+    <p>
+      I dont know what tomorrow will bring or where life will take us but I know one thing deeply and truly I want to stay with you not just in your happiest moments but in your lowest ones too in the days when you feel lost when you feel tired when you feel like giving up I dont want to be someone temporary in your life I want to be the one who stays the one you can trust the one who never walks away when things get hard
+And if one day you ever look back at this moment I want you to feel it in your heart that I meant every word that I will choose you again and again no matter what
+    </p>
+    <button class="nextBtn" onclick="nextPage()">Next →</button>
+  </div>
+</div>
+
+<!-- PAGE 4 -->
+<div class="page">
+  <div>
+    <p>
+      On your birthday I dont just wish you happiness for a day
+I wish you a life that slowly becomes softer kinder and warmer for your heart I hope you find peace where you once felt pain I hope you find strength even when you feel like you have none left you deserve a life where you are understood without explaining
+Where you are cared for without asking where you feel safe just being who you are
+And if I could give you anything today It would be the feeling that you are not alone anymore not now not tomorrow not ever
+    </p>
+    <button class="nextBtn" onclick="nextPage()">Next →</button>
+  </div>
+</div>
+
+<!-- PAGE 5 (PROPOSAL LAST) -->
+<div class="page">
+  <div>
+    <h2>KUKU, will you be mine forever? ❤️</h2>
+    <button onclick="yesClicked()">Yes 💖</button>
+    <button id="noBtn" onmouseover="moveNo()">No 😅</button>
+  </div>
+</div>
+
+<script>
+
+let page = 0;
+const pages = document.querySelectorAll(".page");
+
+function nextPage() {
+  pages[page].classList.remove("active");
+  page++;
+  pages[page].classList.add("active");
+}
+
+/* NO BUTTON */
+function moveNo() {
+  const btn = document.getElementById("noBtn");
+  btn.style.left = Math.random() * (window.innerWidth - 100) + "px";
+  btn.style.top = Math.random() * (window.innerHeight - 50) + "px";
+}
+
+/* YES CLICK */
+function yesClicked() {
+  alert("You made me the happiest person alive ❤️ — Yash");
+  startEffects();
+}
+
+/* 🎊 CONFETTI + 🎆 FIREWORKS */
+function startEffects() {
+  for (let i = 0; i < 120; i++) {
+    let c = document.createElement("div");
+    c.className = "confetti";
+    c.style.left = Math.random() * window.innerWidth + "px";
+    c.style.background = `hsl(${Math.random()*360},100%,60%)`;
+    c.style.animationDuration = (2 + Math.random()*3) + "s";
+    document.body.appendChild(c);
+    setTimeout(() => c.remove(), 5000);
+  }
+
+  for (let i = 0; i < 40; i++) {
+    setTimeout(() => {
+      let f = document.createElement("div");
+      f.className = "firework";
+      f.style.left = Math.random() * window.innerWidth + "px";
+      f.style.top = Math.random() * window.innerHeight + "px";
+      f.style.background = `hsl(${Math.random()*360},100%,60%)`;
+      document.body.appendChild(f);
+      setTimeout(() => f.remove(), 1000);
+    }, i * 60);
+  }
+}
+
+</script>
+
+</body>
+</html>
